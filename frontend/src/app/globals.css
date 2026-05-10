@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --background: #0a0a0f;
+  --surface: #12121a;
+  --surface-elevated: #1a1a2e;
+  --border-color: #1e293b;
+  --primary: #6366f1;
+  --accent: #06b6d4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--background);
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Glass morphism card */
+@layer components {
+  .glass-card {
+    @apply bg-surface/80 backdrop-blur-xl border border-border rounded-xl shadow-glass;
+  }
+
+  .glass-card-elevated {
+    @apply bg-surface-elevated/80 backdrop-blur-xl border border-border rounded-xl shadow-glass;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet;
+  }
+
+  .gradient-border {
+    @apply relative;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 bg-gradient-primary text-white font-medium rounded-lg
+           hover:opacity-90 active:scale-[0.98] transition-all duration-200
+           shadow-glow disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-surface-elevated text-text-primary font-medium rounded-lg
+           border border-border hover:border-primary/50 hover:bg-surface-elevated/80
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply px-6 py-2.5 bg-error/10 text-error font-medium rounded-lg
+           border border-error/20 hover:bg-error/20
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface border border-border rounded-lg
+           text-text-primary placeholder:text-text-muted
+           focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-success/10 text-success border border-success/20;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning/10 text-warning border border-warning/20;
+  }
+
+  .badge-error {
+    @apply badge bg-error/10 text-error border border-error/20;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary/10 text-primary-light border border-primary/20;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    @apply animate-shimmer bg-gradient-to-r from-surface via-surface-elevated to-surface;
+    background-size: 200% 100%;
+  }
+}
+
+/* Typing animation for chat */
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0; }
+  30% { opacity: 1; }
+}
+
+.typing-dot {
+  animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
